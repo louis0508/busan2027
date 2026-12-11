@@ -14,6 +14,8 @@ const list = document.getElementById('list');
 const sheet = document.getElementById('map-selection');
 const mapElement = document.getElementById('map');
 const mapReset = document.getElementById('reset-map');
+const mapOverviewButton = document.getElementById('overview-map');
+const dinnerMap = document.getElementById('dinner-map');
 const copyDialog = document.getElementById('copy-dialog');
 const copyText = document.getElementById('copy-text');
 const status = document.getElementById('toast');
@@ -57,13 +59,16 @@ const sortPlaces = (a, b) => (
   (a.hot || Infinity) - (b.hot || Infinity) || b.date.localeCompare(a.date) || a.id.localeCompare(b.id)
 );
 const dinner = PLACES.filter(place => place.nye).sort((a, b) => a.rank - b.rank || a.id.localeCompare(b.id));
+const dinnerPositions = new Map(dinner.map(place => [
+  place.id, dinner.findIndex(item => item.rank === place.rank) + 1
+]));
 
 function externalLink(url, label, className = '') {
   return `<a class="${className}" href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`;
 }
 
 function naverUrl(place) {
-  return 'https://map.naver.com/p/search/' + encodeURIComponent(mapQuery(place).replace(/\p{Script=Han}+/gu, ' ').replace(/\s+/g, ' ').trim() || place.zh);
+  return place.naver || ('https://map.naver.com/p/search/' + encodeURIComponent(mapQuery(place).replace(/\p{Script=Han}+/gu, ' ').replace(/\s+/g, ' ').trim() || place.zh));
 }
 
 function shareButton(place) {
@@ -165,10 +170,11 @@ function placeDetails(place) {
         ${place.official ? externalLink(place.official, '官方公告', 'btn') : ''}
       </div>
       ${place.gnote ? `<p class="source">${escapeHtml(place.gnote)}</p>` : ''}
-      ${place.url || place.url2 ? `<div class="source">
+      ${place.url || place.url2 || place.refs?.length ? `<div class="source">
         <span>${escapeHtml(evidence)}${place.sp ? '・贊助' : ''}</span>
         ${place.url ? externalLink(place.url, sources || '原始連結') : ''}
         ${place.url2 ? externalLink(place.url2, '第二來源') : ''}
+        ${(place.refs || []).map(ref => externalLink(ref.url, ref.label)).join('')}
         ${place.eng ? `<span>${escapeHtml(place.eng)}</span>` : ''}
       </div>` : ''}
     </div>
@@ -176,7 +182,7 @@ function placeDetails(place) {
 }
 
 function card(place) {
-  const meta = [place.area || zones[place.zone], place.type === 'anchor' ? '' : place.cat, place.hot ? '近期社群推薦' : ''].filter(Boolean);
+  const meta = [place.area || zones[place.zone], place.type === 'anchor' ? '' : place.cat, place.hot ? '近期高互動貼文' : ''].filter(Boolean);
   const holiday = place.type === 'eat' ? (place.holidayHours?.label || (place.nye ? '2/5 晚間營業待確認' : '春節營業待確認')) : '';
   return `<article class="card ${place.type}${place.nye ? ' is-nye' : ''}" id="c-${place.id}" tabindex="-1" aria-labelledby="title-${place.id}">
     <div class="card-top">
@@ -194,9 +200,9 @@ function card(place) {
 function renderComparison() {
   document.getElementById('rank').innerHTML = `<table class="compare">
     <caption class="sr-only">年夜飯候選餐廳比較</caption>
-    <thead><tr><th scope="col">原排名</th><th scope="col">餐廳</th><th scope="col">來源價格</th><th scope="col">交通</th><th scope="col">座位與現場</th></tr></thead>
+    <thead><tr><th scope="col">順位</th><th scope="col">餐廳</th><th scope="col">來源價格</th><th scope="col">交通</th><th scope="col">座位與現場</th></tr></thead>
     <tbody>${dinner.map(place => {
-    const rank = place.rank + (dinner.filter(item => item.rank === place.rank).length > 1 ? '（並列）' : '');
+    const rank = dinnerPositions.get(place.id) + (dinner.filter(item => item.rank === place.rank).length > 1 ? '（並列）' : '');
     return `<tr>
       <td>${rank}</td>
       <th scope="row"><a data-jump="${place.id}" href="#c-${place.id}"><span>${place.id}</span>${escapeHtml(place.zh)}</a></th>
@@ -290,6 +296,9 @@ function toggleSaved(button) {
 
 let map;
 let markers;
+let dinnerMarkers;
+let mapOverview = false;
+const haeundaeCenter = [35.1615, 129.1635];
 let visibleMapPlaces = [];
 let markerById = new Map();
 let sheetOrigin;
@@ -302,7 +311,7 @@ function initMap() {
   mapElement.replaceChildren();
   const touch = matchMedia('(pointer: coarse)').matches;
   map = L.map(mapElement, { maxZoom: 19, scrollWheelZoom: false, dragging: !touch, touchZoom: true, zoomAnimation: false })
-    .setView([35.156, 129.11], 11);
+    .setView(haeundaeCenter, 14);
   const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -323,9 +332,17 @@ function initMap() {
     clusterLabel: cluster => `${cluster.getAllChildMarkers().reduce((count, marker) => count + marker.placeCount, 0)} 個資源，放大查看`
   }) : L.layerGroup();
   markers.addTo(map);
+  dinnerMarkers = L.layerGroup().addTo(map);
   map.on('click', () => closeSheet());
   mapReset.disabled = false;
-  mapReset.addEventListener('click', fitMap);
+  mapReset.addEventListener('click', () => {
+    mapOverview = false;
+    fitMap();
+  });
+  mapOverviewButton.addEventListener('click', () => {
+    mapOverview = !mapOverview;
+    fitMap();
+  });
   if (window.ResizeObserver) {
     new ResizeObserver(() => {
       if (sheet.hidden) fitMap();
@@ -338,12 +355,13 @@ function pinAt(places) {
   const first = places[0];
   const kind = places.some(place => place.nye) ? 'nye' : first.type;
   const count = places.length;
+  const label = count > 1 ? count : (state.type === 'nye' ? dinnerPositions.get(first.id) : '');
   const title = count === 1 ? `${first.id} ${first.zh}` : `${count} 個資源：${places.map(place => place.zh).join('、')}`;
   const marker = L.marker([first.lat, first.lng], {
     title, alt: title, riseOnHover: true,
     icon: L.divIcon({
       className: 'map-pin',
-      html: `<span class="pin-dot ${kind}${count > 1 ? ' multiple' : ''}">${count > 1 ? count : ''}</span>`,
+      html: `<span class="pin-dot ${kind}${count > 1 ? ' multiple' : ''}">${label}</span>`,
       iconSize: [44, 44]
     })
   });
@@ -357,8 +375,12 @@ function updateMap(places) {
   if (!map) return;
   closeSheet();
   markers.clearLayers();
+  dinnerMarkers.clearLayers();
+  mapElement.classList.toggle('dinner-focus', state.type === 'nye');
+  mapOverview = false;
   markerById = new Map();
-  visibleMapPlaces = places.filter(place => Number.isFinite(place.lat) && Number.isFinite(place.lng));
+  visibleMapPlaces = places.filter(place =>
+    place.cat !== 'district' && Number.isFinite(place.lat) && Number.isFinite(place.lng));
   const coordinates = new Map();
   for (const place of visibleMapPlaces) {
     const key = `${place.lat},${place.lng}`;
@@ -368,17 +390,35 @@ function updateMap(places) {
   for (const group of coordinates.values()) {
     const marker = pinAt(group);
     for (const place of group) markerById.set(place.id, marker);
-    markers.addLayer(marker);
+    (state.type === 'nye' ? dinnerMarkers : markers).addLayer(marker);
   }
+  dinnerMap.hidden = state.type !== 'nye' || !visibleMapPlaces.length;
+  dinnerMap.innerHTML = dinnerMap.hidden ? '' : [...visibleMapPlaces]
+    .sort((a, b) => dinnerPositions.get(a.id) - dinnerPositions.get(b.id))
+    .map(place => `<button class="btn" type="button" data-map="${place.id}">
+      <span class="id-stamp">${place.id}</span>${escapeHtml(place.zh)}
+    </button>`).join('');
   fitMap();
 }
 
 function fitMap() {
   closeSheet();
   map.invalidateSize();
+  const browseFocus = state.zone === 'all' && !state.saved && !state.query.trim() &&
+    state.setting === 'all' && state.food === 'all';
+  const nearbyDinner = visibleMapPlaces.filter(place => place.zone === 'A');
+  const focusNearby = browseFocus && (state.type !== 'nye' || nearbyDinner.length > 0);
+  mapOverviewButton.hidden = !focusNearby;
+  mapOverviewButton.textContent = mapOverview ? '回到焦點' : state.type === 'nye' ? '全部候選' : '看全圖';
+  mapOverviewButton.setAttribute('aria-pressed', mapOverview);
   if (!visibleMapPlaces.length) return;
-  map.fitBounds(visibleMapPlaces.map(place => [place.lat, place.lng]), {
-    padding: [24, 24], maxZoom: 15, animate: false
+  if (!mapOverview && focusNearby && state.type !== 'nye') {
+    map.setView(haeundaeCenter, 14, { animate: false });
+    return;
+  }
+  const points = !mapOverview && focusNearby ? nearbyDinner : visibleMapPlaces;
+  map.fitBounds(points.map(place => [place.lat, place.lng]), {
+    padding: [28, 26], maxZoom: state.type === 'nye' ? 16 : 15, animate: false
   });
 }
 
@@ -413,7 +453,7 @@ function showOnMap(id, origin) {
   const marker = markerById.get(id);
   if (!marker) return;
   document.getElementById('map-section').scrollIntoView({ block: 'start' });
-  map.setView(marker.getLatLng(), Math.max(map.getZoom(), 16), { animate: false });
+  map.setView(marker.getLatLng(), Math.max(map.getZoom(), state.type === 'nye' ? 17 : 16), { animate: false });
   openSheet([byId[id]], origin);
 }
 

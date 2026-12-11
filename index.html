@@ -12,12 +12,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=trip-review">
 <link rel="canonical" href="https://louis0508.github.io/busan2027/">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster-global.js" crossorigin></script>
-<script defer src="./places.js"></script>
-<script defer src="./app.js?v=line-links"></script>
+<script defer src="./places.js?v=trip-review"></script>
+<script defer src="./app.js?v=trip-review"></script>
 </head>
 <body>
 <header class="mast">
@@ -81,7 +81,7 @@
       <details class="dinner" id="nye-sec">
         <summary><span><strong>年夜飯候選比較</strong><span class="dinner-date">2/5（五）</span></span></summary>
         <div class="dinner-body">
-          <p>依原推薦排序。2/5 營業與團體訂位待確認。</p>
+          <p>依原推薦順序，第二名並列。2/5 營業與團體訂位待確認。</p>
           <div id="rank" class="compare-wrap"></div>
         </div>
       </details>
@@ -96,8 +96,18 @@
         <div class="pass"><div class="ph">THU · BUSAN</div><div class="pb"><b>2/4</b><span>韓國平日</span></div></div>
         <div class="pass nye"><div class="ph">FRI · BUSAN</div><div class="pb"><b>2/5</b><span>台灣除夕・年夜飯</span></div></div>
         <div class="pass"><div class="ph">SAT · BUSAN</div><div class="pb"><b>2/6</b><span>台灣初一・韓國連假開始</span></div></div>
-        <div class="pass"><div class="ph">SUN · BUSAN</div><div class="pb"><b>2/7</b><span>韓國春節・回程</span></div></div>
+        <div class="pass"><div class="ph">SUN · BUSAN</div><div class="pb"><b>2/7</b><a href="#return-plan">韓國春節・回程安排</a></div></div>
       </div>
+      <section class="travel-note" id="return-plan" aria-labelledby="return-title">
+        <h3 id="return-title">2/7 回程安排</h3>
+        <dl class="return-times">
+          <div><dt><time datetime="10:15">10:15</time></dt><dd>退房、行李集合</dd></div>
+          <div><dt><time datetime="10:30">10:30</time></dt><dd>建議從海雲台出發</dd></div>
+          <div><dt><time datetime="11:50">11:50</time></dt><dd>目標抵達金海國際線航廈</dd></div>
+        </dl>
+        <p>按行程提供的 <time datetime="14:50">14:50</time> 起飛時間預留 3 小時。以上是韓國時間，抵達後依航空公司櫃檯開放時間辦理報到與托運。</p>
+        <a class="return-link" href="https://www.airport.co.kr/gimhaeeng/cms/frCon/index.do?CONTENTS_NO=4&amp;MENU_ID=70" target="_blank" rel="noopener">金海機場報到與托運</a>
+      </section>
       <div class="travel-note">
         <h3>出發前確認</h3>
         <ul class="checklist">
@@ -106,7 +116,7 @@
           <li><label><input type="checkbox" data-check="drone">查看 <a href="https://www.gwangallimdrone.co.kr/en/information" target="_blank" rel="noopener">2/6 無人機秀公告</a></label></li>
           <li><label><input type="checkbox" data-check="spa">確認 SPA LAND 2/7 營業時間</label></li>
           <li><label><input type="checkbox" data-check="temple">確認龍宮寺整修與太宗台小火車</label></li>
-          <li><label><input type="checkbox" data-check="airport">確認回程接送、行李空間與報到時間</label></li>
+          <li><label><input type="checkbox" data-check="airport">確認回程叫車、行李空間及航空公司報到截止</label></li>
         </ul>
         <details class="travel-details">
           <summary>連假與冬季活動</summary>
@@ -122,13 +132,20 @@
   </div>
 
   <section class="mapcol" id="map-section" aria-labelledby="map-title">
-    <div class="section-head map-head"><h2 id="map-title">釜山地圖</h2><button class="btn" id="reset-map" type="button" disabled>重設視角</button></div>
+    <div class="section-head map-head">
+      <h2 id="map-title">釜山地圖</h2>
+      <div class="map-controls">
+        <button class="btn" id="reset-map" type="button" disabled>重設視角</button>
+        <button class="btn" id="overview-map" type="button" aria-pressed="false" hidden>看全圖</button>
+      </div>
+    </div>
     <div class="mapbox">
       <div id="map" role="region" aria-label="釜山地圖標記"><p class="map-message">地圖載入中…</p></div>
       <p class="tile-note" id="tile-note" hidden>底圖暫時無法載入</p>
       <div class="map-legend" aria-hidden="true"><span>吃</span><span>逛</span><span>年夜飯</span></div>
       <section id="map-selection" class="map-selection" aria-label="地圖上的資源" hidden></section>
     </div>
+    <div class="dinner-map-grid" id="dinner-map" role="group" aria-label="逐間查看年夜飯餐廳位置" hidden></div>
   </section>
 </main>
 
