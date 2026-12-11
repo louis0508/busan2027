@@ -71,7 +71,15 @@ function shareButton(place) {
 }
 
 function copyPayload(place) {
-  return `${place.id} - ${place.zh}\nGoogle Maps：${place.gm}\n資源卡：${canonical}#c-${place.id}`;
+  return [
+    `${place.id} - ${place.zh}`,
+    '',
+    'Google Maps',
+    place.gm,
+    '',
+    '資源卡',
+    `${canonical}#c-${place.id}`
+  ].join('\n');
 }
 
 function localInfo(place) {
