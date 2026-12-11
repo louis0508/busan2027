@@ -38,9 +38,10 @@ p { margin: 0; }
 .mast { padding-top: calc(14px + env(safe-area-inset-top)); }
 .hero { display: grid; gap: 12px; align-items: end; padding-top: 21px; padding-bottom: 9px; }
 .hero-text { border-top: 3px double var(--ink); padding-top: 12px; }
-.eyebrow { color: var(--harbor); font: italic 500 23px/1.2 var(--latin); margin-bottom: 6px; }
-.hero h1 { font-size: clamp(43px, 13vw, 73px); letter-spacing: .02em; }
-.hero h1 em { font-style: normal; color: var(--harbor); }
+.eyebrow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--harbor); font: italic 500 23px/1.2 var(--latin); margin-bottom: 6px; }
+.byline { font: 600 17px/1.2 var(--latin); }
+.hero h1 { font-size: clamp(35px, 10.5vw, 69px); letter-spacing: .02em; }
+.hero h1 em { display: block; font-style: normal; color: var(--harbor); }
 .lede { margin-top: 10px; color: var(--muted); font-weight: 500; }
 .lede span { margin-inline: 4px; }
 .art { width: 100%; height: auto; display: block; color: var(--harbor); }
@@ -193,7 +194,7 @@ dialog textarea { display: block; width: 100%; min-width: min(370px, 68vw); marg
 @media (min-width: 980px) {
   html { scroll-padding-bottom: 16px; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding-bottom: 17px; }
-  .hero h1 { font-size: clamp(65px, 6.5vw, 86px); }
+  .hero h1 { font-size: clamp(58px, 5.2vw, 73px); }
   .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; }
   .listcol { grid-area: 1 / 2; }
   .mapcol { grid-area: 1 / 1; position: sticky; top: 16px; }
