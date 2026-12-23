@@ -7,68 +7,93 @@
 <meta name="description" content="2027 春節釜山家族旅行：挑想去的地方、排日期、看路線。">
 <meta property="og:title" content="克強路阿嬤家過年去釜山">
 <meta property="og:description" content="挑想去的地方，排好日期，每天的路線都在地圖上。">
-<meta name="theme-color" content="#10232f">
+<meta name="theme-color" content="#f4eee2">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310232f'/%3E%3Cpath d='M0 16h32' stroke='%23c8400a' stroke-width='6'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23fff' stroke='%23c8400a' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4eee2'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%23d6a21e'/%3E%3Cpath d='M2 21Q9 20 11 8q5 11 10 0 2 12 9 13' fill='none' stroke='%231d4e6b' stroke-width='2'/%3E%3Cpath d='M11 6v20M21 6v20M0 22h32' stroke='%231d4e6b' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Noto+Sans+KR:wght@500;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Noto+Sans+KR:wght@500;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=line-map">
+<link rel="stylesheet" href="./styles.css?v=v2">
 <link rel="canonical" href="https://louis0508.github.io/busan2027/">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster-global.js" crossorigin></script>
-<script defer src="./places.js?v=line-map"></script>
-<script defer src="./vault.js?v=line-map"></script>
-<script defer src="./app.js?v=line-map"></script>
+<script defer src="./places.js?v=v2"></script>
+<script defer src="./vault.js?v=v2"></script>
+<script defer src="./cloud.js?v=v2"></script>
+<script defer src="./together.js?v=v2"></script>
+<script defer src="./schedule.js?v=v2"></script>
+<script defer src="./app.js?v=v2"></script>
 </head>
 <body data-view="find" data-pane="list">
 <a class="skip" href="#main">跳到內容</a>
 
 <header class="mast">
-  <div class="mast-in">
-    <h1>克強路阿嬤家<span>過年去釜山</span></h1>
-    <p class="mast-by"><span><span lang="ko">부산</span> 2027</span><span>By Louis</span></p>
-    <nav class="tabs" aria-label="主選單">
-      <a href="#find" data-nav="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>找地方</a>
-      <a href="#plan" data-nav="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5v7M6 5.5h12M18 8.5v7"/><circle cx="6" cy="5.5" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="18.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/></svg>行程<b id="total" hidden></b></a>
-      <a href="#info" data-nav="info"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M9 6V4h6v2M3.5 12h17"/></svg>旅行資訊</a>
-    </nav>
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow"><span>Busan · 2027</span><span class="byline">By Louis · v2</span></p>
+      <h1>克強路阿嬤家<em>過年去釜山</em></h1>
+    </div>
+    <svg class="art" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" role="img" aria-label="廣安大橋與海鷗的線稿插畫">
+        <circle class="sun" cx="930" cy="70" r="34"/>
+        <path class="hill" d="M0 170 C120 120 210 118 300 140 S470 96 560 128 S760 150 860 120 S1060 100 1200 140 V200 H0Z"/>
+        <path class="hill2" d="M0 182 C160 160 260 166 380 176 S640 160 760 172 S1020 166 1200 178 V200 H0Z"/>
+        <path class="hang" d="M447 75V168M464 91V168M481 105V168M498 117V168M515 127V168M532 135V168M549 142V168M566 146V168M583 149V168M600 150V168M617 149V168M634 146V168M651 142V168M668 135V168M685 127V168M702 117V168M719 105V168M736 91V168M753 75V168M413 67V168M396 76V168M379 85V168M362 93V168M345 100V168M328 107V168M311 114V168M294 120V168M277 126V168M260 132V168M243 137V168M226 141V168M209 145V168M192 149V168M175 152V168M158 155V168M141 157V168M124 159V168M107 160V168M90 161V168M73 162V168M787 67V168M804 76V168M821 85V168M838 93V168M855 100V168M872 107V168M889 114V168M906 120V168M923 126V168M940 132V168M957 137V168M974 141V168M991 145V168M1008 149V168M1025 152V168M1042 155V168M1059 157V168M1076 159V168M1093 160V168M1110 161V168M1127 162V168"/>
+        <path class="cable" d="M60 162 Q245 162 430 58 Q600 242 770 58 Q955 162 1140 162"/>
+        <rect class="tower" x="422" y="46" width="16" height="150" rx="2"/><rect class="tower" x="762" y="46" width="16" height="150" rx="2"/>
+        <path class="deck" d="M0 170H1200"/>
+        <g class="lights"><circle cx="120" cy="170" r="2.6"/><circle cx="240" cy="170" r="2.6"/><circle cx="360" cy="170" r="2.6"/><circle cx="500" cy="170" r="2.6"/><circle cx="600" cy="170" r="2.6"/><circle cx="700" cy="170" r="2.6"/><circle cx="840" cy="170" r="2.6"/><circle cx="960" cy="170" r="2.6"/><circle cx="1080" cy="170" r="2.6"/></g>
+        <path class="wave" d="M0 206c25-8 50-8 75 0s50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0"/>
+        <path class="wave" d="M-30 226c25-8 50-8 75 0s50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0 50 8 75 0 50-8 75 0" opacity=".6"/>
+        <path class="gull" d="M150 60q12-12 22 0q10-12 22 0"/><path class="gull" d="M205 38q8-8 15 0q7-8 15 0"/><path class="gull" d="M1030 44q9-9 17 0q8-9 17 0"/>
+      </svg>
   </div>
+  <div class="stripe" aria-hidden="true"></div>
 </header>
 
-<nav class="dayline" id="dayline" aria-label="每天的行程"></nav>
+<div class="bar">
+  <div class="wrap bar-in">
+    <nav class="tabs" aria-label="主選單">
+      <a href="#find" data-nav="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>找地方</a>
+      <a href="#map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 6.5 5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2zM9 4.500v13M15 6.500v13"/></svg>地圖</a>
+      <a href="#plan" data-nav="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3v4M15.500 3v4M8.500 15l2.300 2.300 4.200-4.300"/></svg>行程<b id="total" hidden></b></a>
+      <a href="#info" data-nav="info"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.500" rx="2"/><path d="M9 7V4.500h6V7M3.500 12.500h17"/></svg>資訊</a>
+    </nav>
+    <nav class="dayline" id="dayline" aria-label="每天的行程"></nav>
+  </div>
+</div>
 
-<main id="main" class="stage" tabindex="-1">
+<main id="main" class="wrap stage" tabindex="-1">
   <div class="panel">
 
     <section id="view-find" aria-labelledby="find-title">
       <h2 id="find-title" class="sr-only">找地方</h2>
-      <div class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="類別">
+          <button type="button" data-type="all" aria-pressed="true">全部<b data-count="all"></b></button>
+          <button type="button" data-type="eat" aria-pressed="false">吃<b data-count="eat"></b></button>
+          <button type="button" data-type="visit" aria-pressed="false">逛<b data-count="visit"></b></button>
+          <button type="button" data-type="nye" aria-pressed="false">年夜飯<b data-count="nye"></b></button>
+          <button type="button" data-type="picked" aria-pressed="false">想去<b data-count="picked"></b></button>
+          <button type="button" class="finder-toggle" id="finder-toggle" aria-expanded="false" aria-controls="finder" aria-label="搜尋與篩選"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+        </div>
+      </div>
+      <div class="finder" id="finder">
         <label class="sr-only" for="search">搜尋店名、景點、菜色或編號</label>
-        <input id="search" type="search" placeholder="店名、景點、菜色或編號" autocomplete="off" enterkeyhint="search">
-      </div>
-      <div class="seg" role="group" aria-label="類別">
-        <button type="button" data-type="all" aria-pressed="true">全部<b data-count="all"></b></button>
-        <button type="button" data-type="eat" aria-pressed="false">吃<b data-count="eat"></b></button>
-        <button type="button" data-type="visit" aria-pressed="false">逛<b data-count="visit"></b></button>
-        <button type="button" data-type="nye" aria-pressed="false">年夜飯<b data-count="nye"></b></button>
-        <button type="button" data-type="picked" aria-pressed="false">已選<b data-count="picked"></b></button>
-      </div>
-      <div class="chips" role="group" aria-label="分區">
-        <button type="button" data-zone="all" aria-pressed="true">全區</button>
-        <button type="button" data-zone="A" aria-pressed="false">海雲台</button>
-        <button type="button" data-zone="B" aria-pressed="false">廣安里</button>
-        <button type="button" data-zone="C" aria-pressed="false">南浦西面</button>
-        <button type="button" data-zone="D" aria-pressed="false">機張</button>
-      </div>
-      <div class="narrow">
+        <input id="search" type="search" placeholder="搜尋店名、景點、菜色或編號" autocomplete="off" enterkeyhint="search">
         <label class="sr-only" for="setting">場地</label>
         <select id="setting"><option value="all">室內外</option><option value="indoor">室內</option><option value="outdoor">戶外</option><option value="mixed">室內＋戶外</option></select>
         <label class="sr-only" for="food">菜色</label>
         <select id="food"><option value="all">所有菜色</option></select>
         <button class="btn" type="button" id="near" aria-pressed="false">離我最近</button>
       </div>
+      <div class="zones" role="group" aria-label="分區">
+        <button type="button" data-zone="all" aria-pressed="true">全區</button>
+        <button type="button" data-zone="A" aria-pressed="false"><i>A</i>海雲台</button>
+        <button type="button" data-zone="B" aria-pressed="false"><i>B</i>廣安里</button>
+        <button type="button" data-zone="C" aria-pressed="false"><i>C</i>南浦西面</button>
+        <button type="button" data-zone="D" aria-pressed="false"><i>D</i>機張</button>
+      </div>
+      <p class="locked" id="locked" hidden>還沒解鎖：現在選的只存在這支手機，家人看不到。<button type="button" data-unlock>去解鎖</button></p>
       <p class="result" id="result" role="status"></p>
       <noscript><p>請開啟 JavaScript，才能搜尋和排行程。</p></noscript>
       <div id="list"></div>
@@ -82,34 +107,51 @@
     <section id="view-info" aria-labelledby="info-title" hidden>
       <h2 id="info-title" class="sr-only">旅行資訊</h2>
       <div class="info-grid">
+        <section aria-labelledby="sos-title">
+          <h3 id="sos-title">緊急時</h3>
+          <ul class="sos-list">
+            <li><a href="tel:119"><span><strong>急救、火災</strong><small>24 小時，可轉中文</small></span><b>119</b></a></li>
+            <li><a href="tel:112"><span><strong>報警</strong><small>24 小時，可轉中文</small></span><b>112</b></a></li>
+            <li><a href="tel:+821045377961"><span><strong>台灣駐釜山辦事處</strong><small>護照遺失、重大事故等急難，講中文</small></span><b class="long">010-4537-7961</b></a></li>
+            <li><a href="tel:+8221330"><span><strong>旅遊諮詢、翻譯</strong><small>07:00–24:00，講中文</small></span><b>1330</b></a></li>
+            <li><a href="tel:+82517970100"><span><strong>海雲台白醫院</strong><small>大型急診，24 小時</small></span><b class="long">051-797-0100</b></a><button class="btn" type="button" data-driver="hospital">給司機看</button></li>
+          </ul>
+          <div id="meet"></div>
+          <details class="from"><summary>號碼來源（2026-12-23 查）</summary><p class="source"><a href="https://www.boca.gov.tw/sp-foof-countrycp-03-2-aff61-03-1.html" target="_blank" rel="noopener">外交部領事事務局</a><a href="https://world.seoul.go.kr/service/living/medical-facilities/" target="_blank" rel="noopener">首爾市（119）</a><a href="https://www.korea.net/NewsFocus/Society/view?articleId=248494" target="_blank" rel="noopener">Korea.net（112）</a><a href="https://gonggam.korea.kr/newsContentView.es?mid=a12501000000&amp;section_id=NCCD_POLICY_TOTAL&amp;news_id=243d0bfa-a8f2-4a9e-8fe5-7029e6d7bc69" target="_blank" rel="noopener">韓國政府週刊（1330）</a><a href="https://www.paik.ac.kr/haeundae/user/department/view.do?menuNo=500017&amp;deptId=343" target="_blank" rel="noopener">白醫院</a></p></details>
+        </section>
+
         <section class="family" aria-labelledby="family-title">
           <h3 id="family-title">班機與住處</h3>
           <div id="family"></div>
         </section>
 
+        <section aria-labelledby="dates-title">
+          <h3 id="dates-title">五天一覽</h3>
+          <div id="passes" class="passes"></div>
+        </section>
+
         <section aria-labelledby="check-title">
-          <h3 id="check-title">出發前確認</h3>
+          <h3 id="check-title">出發前要確認</h3>
           <ul class="checklist">
-            <li><label><input type="checkbox" data-check="dinner"><span>確認年夜飯營業、價格與團體訂位</span></label></li>
-            <li><label><input type="checkbox" data-check="capsule"><span>訂天空膠囊（每台最多 4 人）</span></label></li>
-            <li><label><input type="checkbox" data-check="drone"><span>查看 <a href="https://www.gwangallimdrone.co.kr/en/information" target="_blank" rel="noopener">2/6 無人機秀公告</a></span></label></li>
-            <li><label><input type="checkbox" data-check="spa"><span>確認 SPA LAND 2/7 營業時間</span></label></li>
-            <li><label><input type="checkbox" data-check="temple"><span>確認龍宮寺整修與太宗台小火車</span></label></li>
-            <li><label><input type="checkbox" data-check="airport"><span>確認回程叫車、行李空間及航空公司報到截止</span></label></li>
-            <li><label><input type="checkbox" data-check="kakao"><span>手機先裝 KakaoMap，叫車和開車路線都用它開</span></label></li>
+            <li><label><input type="checkbox" data-check="dinner"><span><b>年夜飯</b>決定哪一家、訂位、2/5 有沒有開</span></label></li>
+            <li><label><input type="checkbox" data-check="capsule"><span><b>天空膠囊</b>訂票，每台最多 4 人</span></label></li>
+            <li><label><input type="checkbox" data-check="drone"><span><b>無人機秀</b><a href="https://www.gwangallimdrone.co.kr/en/information" target="_blank" rel="noopener">2/6 場次公告</a></span></label></li>
+            <li><label><input type="checkbox" data-check="spa"><span><b>SPA LAND</b>2/7 有沒有開</span></label></li>
+            <li><label><input type="checkbox" data-check="temple"><span><b>整修與停駛</b>龍宮寺、太宗台小火車</span></label></li>
+            <li><label><input type="checkbox" data-check="airport"><span><b>回程</b>叫車、行李空間、<a href="https://www.airport.co.kr/gimhaeeng/cms/frCon/index.do?CONTENTS_NO=4&amp;MENU_ID=70" target="_blank" rel="noopener">報到截止時間</a></span></label></li>
+            <li><label><input type="checkbox" data-check="kakao"><span><b>手機</b>裝 KakaoMap，叫車和開車路線用</span></label></li>
           </ul>
-          <p><a href="https://www.airport.co.kr/gimhaeeng/cms/frCon/index.do?CONTENTS_NO=4&amp;MENU_ID=70" target="_blank" rel="noopener">金海機場報到與托運說明</a></p>
         </section>
 
         <section aria-labelledby="holiday-title">
           <h3 id="holiday-title">連假與冬季活動</h3>
-          <ul class="plain">
-            <li>韓國春節是 2/7，連假 2/6–2/9。台灣初一是 2/6。</li>
-            <li>2/5 台灣除夕，韓國還是平日，適合吃年夜飯。</li>
-            <li>西面燈光節到 2/14。海雲台燈光節（1/10）、光復路冬季燈光節（1/31）及聖誕村（12/25）在旅行前結束。</li>
-            <li>廣安里無人機秀冬季通常是週六 19:00、21:00。2/6 場次待公告。</li>
-            <li>Tanti、DUPLIT 的聖誕布置和下雪是 12 月限定。</li>
-          </ul>
+          <dl class="key wide">
+            <div><dt>韓國連假</dt><dd>2/6–2/9</dd></div>
+            <div><dt>西面燈光節</dt><dd>到 2/14，看得到</dd></div>
+            <div><dt>無人機秀</dt><dd>週六 19:00、21:00，2/6 待公告</dd></div>
+            <div><dt>已經結束</dt><dd>海雲台燈光節（1/10）、光復路燈光節（1/31）、聖誕村（12/25）</dd></div>
+            <div><dt>12 月限定</dt><dd>Tanti、DUPLIT 的聖誕佈置</dd></div>
+          </dl>
         </section>
       </div>
     </section>
@@ -117,19 +159,25 @@
 
   <section class="mapcol" id="mapcol" aria-label="地圖">
     <div id="map" role="region" aria-label="釜山地圖"><p class="map-message">地圖載入中</p></div>
-    <div class="map-tools">
-      <button class="btn" id="fit" type="button" hidden>看全部</button>
-    </div>
+    <button class="btn fit" id="fit" type="button" hidden>看全部</button>
+    <p class="legend" id="legend"><span class="eat">吃</span><span class="visit">逛</span><span class="nye">年夜飯</span><span class="want">想去</span></p>
     <p class="tile-note" id="tile-note" hidden>底圖暫時載不到，標記仍可點選。</p>
     <section id="sheet" class="sheet" aria-label="地圖上選到的地方" hidden></section>
   </section>
 </main>
 
-<button class="pane-toggle" id="pane-toggle" type="button"></button>
+<footer>
+  <svg class="waves" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28V14c50-14 100-14 150 0s100 14 150 0 100-14 150 0 100 14 150 0 100-14 150 0 100 14 150 0 100-14 150 0 100 14 150 0V28z" fill="#14283a"/></svg>
+  <div class="wrap"><p class="bye">釜山見！</p></div>
+</footer>
 
 <div class="toast" id="toast" role="status"></div>
 
 <dialog id="driver" class="driver" aria-labelledby="driver-name"></dialog>
+
+<dialog id="who" class="who" aria-labelledby="who-title"></dialog>
+<dialog id="note" class="note-dialog" aria-labelledby="note-title"></dialog>
+<dialog id="time" class="note-dialog" aria-labelledby="time-title"></dialog>
 
 <dialog id="copy-dialog" aria-labelledby="copy-title">
   <form method="dialog">

@@ -31,10 +31,34 @@ const FamilyVault = (() => {
     return JSON.parse(new TextDecoder().decode(plain));
   }
 
+  /* 共用行程：由同一組解鎖碼推導出加密金鑰和空間編號，知道其中一個推不回另一個。 */
+  async function deriveRoom(code) {
+    const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(normalize(code)), 'PBKDF2', false, ['deriveBits']);
+    const bits = new Uint8Array(await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('busan2027-shared-plan-v1'), iterations }, material, 512));
+    return {
+      key: await crypto.subtle.importKey('raw', bits.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']),
+      id: Array.from(bits.slice(32), byte => byte.toString(16).padStart(2, '0')).join('')
+    };
+  }
+
+  // 編號一起驗證，密文搬到別的編號就打不開。
+  async function sealRecord(key, id, value) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const sealed = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(id) }, key, new TextEncoder().encode(JSON.stringify(value)));
+    return `${toBase64(iv)}.${toBase64(new Uint8Array(sealed))}`;
+  }
+
+  async function openRecord(key, id, text) {
+    const [iv, data] = text.split('.').map(fromBase64);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: new TextEncoder().encode(id) }, key, data);
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
   function newCode() {
     const letters = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => alphabet[byte & 31]).join('');
     return letters.match(/.{4}/g).join('-');
   }
 
-  return { encrypt, decrypt, newCode, normalize };
+  return { encrypt, decrypt, newCode, normalize, deriveRoom, sealRecord, openRecord };
 })();

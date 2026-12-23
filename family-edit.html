@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>修改班機與住處</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="./styles.css?v=line-map">
-<script defer src="./vault.js?v=line-map"></script>
+<link rel="stylesheet" href="./styles.css?v=v2">
+<script defer src="./vault.js?v=v2"></script>
 <style>
   main { max-width: 720px; margin: auto; padding: 26px 16px 70px; display: grid; gap: 22px; }
   h1 { font-size: 28px; font-weight: 900; line-height: 1.25; }
-  fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 14px 16px 18px; border: 0; border-radius: 14px; background: var(--surface); }
-  legend { float: left; grid-column: 1 / -1; padding: 0; font-size: 19px; font-weight: 700; }
+  fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 14px 16px 18px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+  legend { float: left; grid-column: 1 / -1; padding: 0; font: 900 20px/1.4 var(--serif); }
   legend + * { clear: both; }
   label { display: grid; gap: 3px; font-size: 15px; }
   input[type="text"], textarea { width: 100%; min-height: 46px; padding: 8px 11px; }
@@ -35,7 +35,7 @@
     <div id="fields" style="display:contents"></div>
     <p class="warn">不要填訂位代號、護照號碼、信用卡或門鎖密碼。這些請留在 LINE 記事本或紙本。</p>
     <div class="lock">
-      <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="renew" style="width:20px;height:20px">換一組新的解鎖碼（舊連結外流時才需要，全家要重新解鎖）</label>
+      <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="renew" style="width:20px;height:20px">換一組新的解鎖碼（舊連結外流時才需要。全家要重新解鎖，共用行程會從空的開始，資料庫規則也要一起換）</label>
       <div class="actions"><button class="btn primary">加密並下載 vault.json</button></div>
       <div id="done" hidden>
         <p>解鎖碼</p><output id="code"></output>
