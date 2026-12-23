@@ -11,18 +11,18 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4eee2'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%23d6a21e'/%3E%3Cpath d='M2 21Q9 20 11 8q5 11 10 0 2 12 9 13' fill='none' stroke='%231d4e6b' stroke-width='2'/%3E%3Cpath d='M11 6v20M21 6v20M0 22h32' stroke='%231d4e6b' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Noto+Sans+KR:wght@500;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Noto+Sans+KR:wght@500;800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=v2">
+<link rel="stylesheet" href="./styles.css?v=2-1223">
 <link rel="canonical" href="https://louis0508.github.io/busan2027/">
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
 <script defer src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@2.0.0/dist/leaflet.markercluster-global.js" crossorigin></script>
-<script defer src="./places.js?v=v2"></script>
-<script defer src="./vault.js?v=v2"></script>
-<script defer src="./cloud.js?v=v2"></script>
-<script defer src="./together.js?v=v2"></script>
-<script defer src="./schedule.js?v=v2"></script>
-<script defer src="./app.js?v=v2"></script>
+<script defer src="./places.js?v=2-1223"></script>
+<script defer src="./vault.js?v=2-1223"></script>
+<script defer src="./cloud.js?v=2-1223"></script>
+<script defer src="./together.js?v=2-1223"></script>
+<script defer src="./schedule.js?v=2-1223"></script>
+<script defer src="./app.js?v=2-1223"></script>
 </head>
 <body data-view="find" data-pane="list">
 <a class="skip" href="#main">跳到內容</a>
@@ -63,30 +63,38 @@
 </div>
 
 <main id="main" class="wrap stage" tabindex="-1">
+  <section id="now" class="now" aria-label="現在" hidden></section>
   <div class="panel">
 
     <section id="view-find" aria-labelledby="find-title">
       <h2 id="find-title" class="sr-only">找地方</h2>
-      <div class="controls">
+      <div class="search-row">
+        <label class="sr-only" for="search">搜尋店名、菜色，或平坦、代烤、電梯</label>
+        <input id="search" type="search" placeholder="店名、菜色，或平坦、代烤" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="btn finder-toggle" id="finder-toggle" aria-expanded="false" aria-controls="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/></svg>篩選</button>
+      </div>
+      <div class="finder" id="finder">
+        <div class="tags" role="group" aria-label="快速篩選">
+          <button type="button" data-tag="seat" aria-pressed="false">有座位</button>
+          <button type="button" data-tag="indoor" aria-pressed="false">室內</button>
+          <button type="button" data-tag="near" aria-pressed="false">車程 15 分內</button>
+          <button type="button" id="near" aria-pressed="false">離我最近</button>
+        </div>
+        <label class="sr-only" for="food">菜色</label>
+        <select id="food"><option value="all">所有菜色</option></select>
+      </div>
+      <div class="controls" id="controls">
+        <div class="adding" id="adding" hidden></div>
         <div class="seg" role="group" aria-label="類別">
           <button type="button" data-type="all" aria-pressed="true">全部<b data-count="all"></b></button>
           <button type="button" data-type="eat" aria-pressed="false">吃<b data-count="eat"></b></button>
           <button type="button" data-type="visit" aria-pressed="false">逛<b data-count="visit"></b></button>
           <button type="button" data-type="nye" aria-pressed="false">年夜飯<b data-count="nye"></b></button>
           <button type="button" data-type="picked" aria-pressed="false">想去<b data-count="picked"></b></button>
-          <button type="button" class="finder-toggle" id="finder-toggle" aria-expanded="false" aria-controls="finder" aria-label="搜尋與篩選"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
         </div>
       </div>
-      <div class="finder" id="finder">
-        <label class="sr-only" for="search">搜尋店名、景點、菜色或編號</label>
-        <input id="search" type="search" placeholder="搜尋店名、景點、菜色或編號" autocomplete="off" enterkeyhint="search">
-        <label class="sr-only" for="setting">場地</label>
-        <select id="setting"><option value="all">室內外</option><option value="indoor">室內</option><option value="outdoor">戶外</option><option value="mixed">室內＋戶外</option></select>
-        <label class="sr-only" for="food">菜色</label>
-        <select id="food"><option value="all">所有菜色</option></select>
-        <button class="btn" type="button" id="near" aria-pressed="false">離我最近</button>
-      </div>
-      <div class="zones" role="group" aria-label="分區">
+      <div class="zones" role="group" aria-label="好走和分區">
+        <button type="button" class="easy" data-tag="easy" aria-pressed="false">好走</button>
         <button type="button" data-zone="all" aria-pressed="true">全區</button>
         <button type="button" data-zone="A" aria-pressed="false"><i>A</i>海雲台</button>
         <button type="button" data-zone="B" aria-pressed="false"><i>B</i>廣安里</button>
@@ -106,6 +114,7 @@
 
     <section id="view-info" aria-labelledby="info-title" hidden>
       <h2 id="info-title" class="sr-only">旅行資訊</h2>
+      <button class="btn big-toggle" id="big" type="button" data-big aria-pressed="false">字放大</button>
       <div class="info-grid">
         <section aria-labelledby="sos-title">
           <h3 id="sos-title">緊急時</h3>
@@ -151,6 +160,8 @@
             <div><dt>無人機秀</dt><dd>週六 19:00、21:00，2/6 待公告</dd></div>
             <div><dt>已經結束</dt><dd>海雲台燈光節（1/10）、光復路燈光節（1/31）、聖誕村（12/25）</dd></div>
             <div><dt>12 月限定</dt><dd>Tanti、DUPLIT 的聖誕佈置</dd></div>
+            <div><dt>台幣換算</dt><dd>1 元約 40.4 韓元（2026-12-23 匯率）</dd></div>
+            <div><dt>小註記</dt><dd>標「不確定・Muse 提供」的，是另一個 AI 整理的資料，出發前再確認</dd></div>
           </dl>
         </section>
       </div>
@@ -178,6 +189,8 @@
 <dialog id="who" class="who" aria-labelledby="who-title"></dialog>
 <dialog id="note" class="note-dialog" aria-labelledby="note-title"></dialog>
 <dialog id="time" class="note-dialog" aria-labelledby="time-title"></dialog>
+
+<dialog id="ask" class="ask" aria-labelledby="ask-title"></dialog>
 
 <dialog id="copy-dialog" aria-labelledby="copy-title">
   <form method="dialog">
