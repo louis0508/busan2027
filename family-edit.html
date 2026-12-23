@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修改班機與住處</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="./styles.css?v=line-map">
+<script defer src="./vault.js?v=line-map"></script>
+<style>
+  main { max-width: 720px; margin: auto; padding: 26px 16px 70px; display: grid; gap: 22px; }
+  h1 { font-size: 28px; font-weight: 900; line-height: 1.25; }
+  fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0; padding: 14px 16px 18px; border: 0; border-radius: 14px; background: var(--surface); }
+  legend { float: left; grid-column: 1 / -1; padding: 0; font-size: 19px; font-weight: 700; }
+  legend + * { clear: both; }
+  label { display: grid; gap: 3px; font-size: 15px; }
+  input[type="text"], textarea { width: 100%; min-height: 46px; padding: 8px 11px; }
+  .full { grid-column: 1 / -1; }
+  ol { margin: 0; padding-left: 1.3em; }
+  output { font: 700 22px/1.4 var(--num); letter-spacing: .05em; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>修改班機與住處</h1>
+    <p>內容在這台裝置上加密，再下載成 vault.json。這一頁不會把資料傳出去，也不會自動更新網站。</p>
+  </div>
+  <form class="lock" id="open">
+    <label for="old">先輸入解鎖碼，載入目前的內容</label>
+    <div class="actions"><input id="old" type="text" autocomplete="off" spellcheck="false" style="flex:1 1 220px"><button class="btn primary">載入</button></div>
+    <p id="message" role="status"></p>
+  </form>
+  <form id="edit" hidden style="display:contents">
+    <div id="fields" style="display:contents"></div>
+    <p class="warn">不要填訂位代號、護照號碼、信用卡或門鎖密碼。這些請留在 LINE 記事本或紙本。</p>
+    <div class="lock">
+      <label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="renew" style="width:20px;height:20px">換一組新的解鎖碼（舊連結外流時才需要，全家要重新解鎖）</label>
+      <div class="actions"><button class="btn primary">加密並下載 vault.json</button></div>
+      <div id="done" hidden>
+        <p>解鎖碼</p><output id="code"></output>
+        <div class="actions" style="margin:10px 0"><button class="btn" type="button" id="copy">複製解鎖連結</button></div>
+        <ol><li>開 <a href="https://github.com/louis0508/busan2027/upload/main" target="_blank" rel="noopener">GitHub 上傳頁</a>，把 vault.json 拖進去，按 Commit changes。</li><li>約一分鐘後網站會更新。解鎖碼沒換的話，家人不用再做任何事。</li></ol>
+      </div>
+    </div>
+  </form>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id);
+const base = 'https://louis0508.github.io/busan2027/?openExternalBrowser=1#k=';
+const flightFields = [['airline', '航空公司'], ['no', '班機號碼'], ['from', '出發機場'], ['dep', '起飛時間'], ['to', '抵達機場'], ['arr', '抵達時間'], ['note', '備註']];
+const hotelFields = [['zh', '名稱'], ['ko', '韓文名稱'], ['addrKo', '韓文地址'], ['addrZh', '中文地址'], ['checkin', '入住'], ['checkout', '退房'], ['tel', '電話'], ['lat', '緯度'], ['lng', '經度'], ['note', '備註']];
+let data;
+let code;
+
+const field = (path, label, value) => {
+  const wrap = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.dataset.path = path;
+  input.value = value ?? '';
+  wrap.append(label, input);
+  return wrap;
+};
+const area = (id, label, value) => {
+  const wrap = document.createElement('label');
+  const input = document.createElement('textarea');
+  wrap.className = 'full';
+  input.id = id;
+  input.rows = 4;
+  input.value = value;
+  wrap.append(label, input);
+  return wrap;
+};
+const group = (title, nodes) => {
+  const set = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = title;
+  set.append(legend, ...nodes);
+  return set;
+};
+
+function show() {
+  $('fields').replaceChildren(
+    ...data.flights.map((flight, index) => group(`${flight.dir} ${flight.date}`, flightFields.map(([key, label]) => field(`flights.${index}.${key}`, label, flight[key])))),
+    group('住處', hotelFields.map(([key, label]) => field(`hotel.${key}`, label, data.hotel[key]))),
+    group('2/7 回程與備註', [
+      area('steps', '回程步驟，一行一個，例如「09:00 大廳集合」', data.steps.map(step => `${step.time} ${step.text}`).join('\n')),
+      area('notes', '備註，一行一個', data.notes.join('\n'))
+    ])
+  );
+  $('open').hidden = true;
+  $('edit').hidden = false;
+}
+
+async function load(value) {
+  $('message').textContent = '載入中';
+  try {
+    const file = await (await fetch('./vault.json', { cache: 'no-cache' })).json();
+    data = await FamilyVault.decrypt(file, value);
+    code = FamilyVault.normalize(value).match(/.{1,4}/g).join('-');
+    show();
+  } catch {
+    $('message').textContent = '載入失敗。請檢查解鎖碼是否正確，共 16 個字。';
+  }
+}
+
+$('open').addEventListener('submit', event => { event.preventDefault(); load($('old').value); });
+$('edit').addEventListener('submit', async event => {
+  event.preventDefault();
+  for (const input of document.querySelectorAll('[data-path]')) {
+    const [root, key, last] = input.dataset.path.split('.');
+    const value = input.value.trim();
+    if (root === 'flights') data.flights[key][last] = value;
+    else data.hotel[key] = key === 'lat' || key === 'lng' ? Number(value) || null : value;
+  }
+  const lines = id => $(id).value.split('\n').map(line => line.trim()).filter(Boolean);
+  data.steps = lines('steps').map(line => { const [, time, text] = line.match(/^(\d{1,2}:\d{2})?\s*(.*)$/); return { time: time || '', text }; });
+  data.notes = lines('notes');
+  if ($('renew').checked) { code = FamilyVault.newCode(); $('renew').checked = false; }
+  const sealed = await FamilyVault.encrypt(data, code);
+  const anchor = document.createElement('a');
+  anchor.href = URL.createObjectURL(new Blob([JSON.stringify(sealed) + '\n'], { type: 'application/json' }));
+  anchor.download = 'vault.json';
+  anchor.click();
+  $('code').textContent = code;
+  $('done').hidden = false;
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(base + code); $('copy').textContent = '已複製'; }
+  catch { $('code').textContent = base + code; }
+});
+
+let remembered = '';
+try { remembered = JSON.parse(localStorage.getItem('busan-family-code-v1')) || ''; } catch { /* 沒有記住的解鎖碼 */ }
+if (remembered) load(remembered);
+</script>
+</body>
+</html>
